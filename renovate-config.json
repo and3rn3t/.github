@@ -22,6 +22,20 @@
   },
   "packageRules": [
     {
+      "description": "Automerge non-major updates once CI is green (placed first so the manual-review group rules below override it). Skips 0.x versions, where a minor bump can break.",
+      "matchUpdateTypes": ["minor", "patch"],
+      "matchCurrentVersion": "!/^0\\./",
+      "automerge": true,
+      "automergeType": "pr",
+      "minimumReleaseAge": "3 days"
+    },
+    {
+      "description": "Automerge action/image digest pins and digest bumps once CI is green",
+      "matchUpdateTypes": ["digest", "pin", "pinDigest"],
+      "automerge": true,
+      "automergeType": "pr"
+    },
+    {
       "description": "Group and automerge GitHub Actions minor/patch updates",
       "matchManagers": ["github-actions"],
       "matchUpdateTypes": ["minor", "patch"],
