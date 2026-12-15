@@ -99,6 +99,31 @@
       "automerge": false
     },
     {
+      "description": "Automerge green patch bumps for the review-manually groups above (Cloudflare, React, Vite & Vitest, typescript-eslint, Playwright). Minor bumps in these groups still wait for review. Placed after the group rules so it overrides their automerge: false for patches only. Skips 0.x versions, like the non-major rule.",
+      "matchPackageNames": [
+        "/^cloudflare/",
+        "/^@cloudflare/",
+        "/^wrangler/",
+        "react",
+        "react-dom",
+        "@types/react",
+        "@types/react-dom",
+        "/^vite/",
+        "/^@vitejs/",
+        "/^vitest/",
+        "/^@vitest/",
+        "/^typescript-eslint/",
+        "/^@typescript-eslint/",
+        "/^playwright/",
+        "/^@playwright/"
+      ],
+      "matchUpdateTypes": ["patch"],
+      "matchCurrentVersion": "!/^0\\./",
+      "automerge": true,
+      "automergeType": "pr",
+      "minimumReleaseAge": "3 days"
+    },
+    {
       "description": "Never automerge major version bumps; require manual review",
       "matchUpdateTypes": ["major"],
       "automerge": false,
