@@ -10,7 +10,7 @@ permissions: {}
 
 jobs:
   bundle-size:
-    uses: and3rn3t/.github/.github/workflows/reusable-bundle-size.yml@v1
+    uses: and3rn3t/.github/.github/workflows/reusable-bundle-size.yml@8a80886dd713ea6e0677829ab44c04ce6674f7f3 # v1
     with:
       build-script: build
       pattern: "dist/**/*.{js,css}"
