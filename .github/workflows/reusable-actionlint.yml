@@ -7,7 +7,7 @@
 #
 #   jobs:
 #     actionlint:
-#       uses: and3rn3t/.github/.github/workflows/reusable-actionlint.yml@main
+#       uses: and3rn3t/.github/.github/workflows/reusable-actionlint.yml@v1
 
 name: Reusable Actionlint
 

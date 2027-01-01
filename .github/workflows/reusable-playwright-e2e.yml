@@ -2,7 +2,7 @@
 #
 #   jobs:
 #     e2e:
-#       uses: and3rn3t/.github/.github/workflows/reusable-playwright-e2e.yml@main
+#       uses: and3rn3t/.github/.github/workflows/reusable-playwright-e2e.yml@v1
 #       with:
 #         command: npm run test:e2e
 
