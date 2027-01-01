@@ -1,0 +1,50 @@
+# Moves the tag v1 to the newest commit of main, after the tests passed on it.
+# The repos that call @v1 have it at once; the ones that pin a commit get a pull
+# request from Renovate. Start it by hand: Actions > Move v1 > Run workflow.
+name: Move v1
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: move-v1
+
+jobs:
+  test:
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      actions: read
+      contents: read
+      issues: write
+      pull-requests: write
+      security-events: write
+    uses: ./.github/workflows/test.yml
+
+  move:
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - name: Move the tag to the tested commit
+        run: |
+          old=$(git rev-parse 'refs/tags/v1^{commit}')
+          {
+            echo "### v1: ${old:0:7} to ${GITHUB_SHA:0:7}"
+            echo
+            echo "To go back: \`git push --force origin $old:refs/tags/v1\`"
+            echo
+            echo "Until Renovate has moved its pins, \"Lint workflows\" fails in apple-shortcuts-doctor."
+            echo
+            echo '```'
+            git log --oneline "$old..$GITHUB_SHA"
+            git diff --stat "$old" "$GITHUB_SHA" -- .github/workflows/
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          git push --force-with-lease="refs/tags/v1:$old" origin "$GITHUB_SHA:refs/tags/v1"

@@ -1,0 +1,14 @@
+{
+  "name": "shared-workflows-fixture",
+  "description": "The small project that test.yml runs the shared workflows against. Nothing here is published.",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.29.1",
+  "scripts": {
+    "test": "node --test tests/gate.test.mjs",
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1"
+  }
+}
