@@ -37,7 +37,7 @@ on:
         required: false
         default: pinned,security,critical,work-in-progress,blocked
         type: string
-      debug-only:
+      debug-mode:
         description: Only log what would be done, and change nothing.
         required: false
         default: false
@@ -60,7 +60,7 @@ jobs:
           days-before-issue-close: ${{ inputs.days-before-issue-close }}
           exempt-issue-labels: ${{ inputs.exempt-labels }}
           exempt-pr-labels: ${{ inputs.exempt-labels }}
-          debug-only: ${{ inputs.debug-only }}
+          debug-only: ${{ inputs.debug-mode }}
           stale-issue-message: >
             This issue has had no activity for ${{ inputs.days-before-issue-stale }} days.
             A comment keeps it open.
