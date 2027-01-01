@@ -74,7 +74,7 @@ jobs:
           node-version-file: ${{ inputs.node-version-file }}
           cache: ${{ inputs.package-manager }}
       - name: Install dependencies
-        run: ${{ inputs.package-manager == 'pnpm' && 'pnpm install --frozen-lockfile' || 'npm ci' }}
+        run: ${{ inputs.package-manager == 'pnpm' && 'pnpm install --frozen-lockfile' || 'npm cii' }}
         env:
           HUSKY: 0
       - name: Run verify command
