@@ -4,7 +4,7 @@
 #
 #   jobs:
 #     bundle-size:
-#       uses: and3rn3t/.github/.github/workflows/reusable-bundle-size.yml@main
+#       uses: and3rn3t/.github/.github/workflows/reusable-bundle-size.yml@v1
 #       with:
 #         build-script: build
 #         pattern: "dist/**/*.{js,css}"
@@ -39,7 +39,9 @@ on:
 permissions: {}
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  # Its own prefix: github.workflow is the caller's name, so without one two
+  # shared workflows called from the same caller cancel each other.
+  group: bundle-size-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:

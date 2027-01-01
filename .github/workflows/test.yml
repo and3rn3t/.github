@@ -1,0 +1,97 @@
+# Runs the shared workflows as this commit has them (a local path, not @v1)
+# against the small project in this repo. move-v1.yml calls it too.
+#
+# Not run here, only linted:
+#   release-drafter           writes a draft release, and has no dry run
+#   lighthouse                puts its report in public storage; site-check runs the same action
+#   cloudflare-pages-deploy   deploys
+#   bundle-size, swiftlint    no repo calls them
+name: Test
+
+on:
+  pull_request:
+  workflow_call:
+
+permissions: {}
+
+jobs:
+  node-npm:
+    permissions:
+      contents: read
+    uses: ./.github/workflows/reusable-node-verify.yml
+    with:
+      command: npm test
+  node-pnpm:
+    permissions:
+      contents: read
+    uses: ./.github/workflows/reusable-node-verify.yml
+    with:
+      command: pnpm test
+      package-manager: pnpm
+  playwright:
+    permissions:
+      contents: read
+    uses: ./.github/workflows/reusable-playwright-e2e.yml
+  python:
+    permissions:
+      contents: read
+    uses: ./.github/workflows/reusable-python-test.yml
+    with:
+      python-versions: '["3.14"]'
+      install-command: pip install pytest
+      test-command: pytest tests/python
+  codeql:
+    permissions:
+      actions: read
+      contents: read
+      security-events: write
+    uses: ./.github/workflows/reusable-codeql.yml
+    with:
+      languages: '["javascript"]'
+  consistency:
+    permissions:
+      contents: read
+    uses: ./.github/workflows/reusable-consistency-guard.yml
+    with:
+      # A new Node version in the template must not stop a change here.
+      mode: warn
+  gitleaks:
+    permissions:
+      contents: read
+    uses: ./.github/workflows/reusable-gitleaks.yml
+  dependency-review:
+    # Compares a pull request with its base, so it cannot run without one.
+    if: github.event_name == 'pull_request'
+    permissions:
+      contents: read
+      pull-requests: write
+    uses: ./.github/workflows/reusable-dependency-review.yml
+  stale:
+    permissions:
+      issues: write
+      pull-requests: write
+    uses: ./.github/workflows/reusable-stale.yml
+    with:
+      debug-only: true
+  site-check:
+    permissions:
+      contents: read
+    uses: ./.github/workflows/reusable-site-check.yml
+    with:
+      url: https://example.com
+
+  passed:
+    name: All shared workflows passed
+    if: always()
+    needs: [node-npm, node-pnpm, playwright, python, codeql, consistency, gitleaks, dependency-review, stale, site-check]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Decide
+        env:
+          RESULTS: ${{ toJSON(needs) }}
+          EVENT: ${{ github.event_name }}
+        run: tests/gate.sh

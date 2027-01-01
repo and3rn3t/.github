@@ -2,7 +2,7 @@
 #
 #   jobs:
 #     analyze:
-#       uses: and3rn3t/.github/.github/workflows/reusable-codeql.yml@main
+#       uses: and3rn3t/.github/.github/workflows/reusable-codeql.yml@v1
 #       with:
 #         languages: '["javascript", "typescript"]'
 
@@ -24,7 +24,9 @@ on:
 permissions: {}
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  # Its own prefix: github.workflow is the caller's name, so without one two
+  # shared workflows called from the same caller cancel each other.
+  group: codeql-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:

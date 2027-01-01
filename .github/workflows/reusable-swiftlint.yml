@@ -10,7 +10,7 @@
 #
 #   jobs:
 #     lint:
-#       uses: and3rn3t/.github/.github/workflows/reusable-swiftlint.yml@main
+#       uses: and3rn3t/.github/.github/workflows/reusable-swiftlint.yml@v1
 #       with:
 #         config-path: .swiftlint.yml
 

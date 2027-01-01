@@ -3,7 +3,7 @@
 #
 #   jobs:
 #     consistency:
-#       uses: and3rn3t/.github/.github/workflows/reusable-consistency-guard.yml@main
+#       uses: and3rn3t/.github/.github/workflows/reusable-consistency-guard.yml@v1
 #       with:
 #         mode: warn      # or fail
 #
@@ -39,7 +39,9 @@ on:
 permissions: {}
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  # Its own prefix: github.workflow is the caller's name, so without one two
+  # shared workflows called from the same caller cancel each other.
+  group: consistency-guard-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:

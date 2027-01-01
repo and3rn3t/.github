@@ -2,7 +2,7 @@
 #
 #   jobs:
 #     test:
-#       uses: and3rn3t/.github/.github/workflows/reusable-python-test.yml@main
+#       uses: and3rn3t/.github/.github/workflows/reusable-python-test.yml@v1
 #       with:
 #         python-versions: '["3.10", "3.13"]'
 
@@ -35,7 +35,9 @@ on:
 permissions: {}
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  # Its own prefix: github.workflow is the caller's name, so without one two
+  # shared workflows called from the same caller cancel each other.
+  group: python-test-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:

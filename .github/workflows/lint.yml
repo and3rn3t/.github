@@ -1,0 +1,14 @@
+# Checks every workflow file. Kept apart from test.yml: when a shared workflow is
+# so broken that GitHub cannot start test.yml, this one still says so.
+name: Lint
+
+on:
+  pull_request:
+
+permissions: {}
+
+jobs:
+  actionlint:
+    permissions:
+      contents: read
+    uses: ./.github/workflows/reusable-actionlint.yml
